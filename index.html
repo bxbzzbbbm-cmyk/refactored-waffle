@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RAM Checker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: #f0f0f0;
+    }
+    .container {
+      background: white;
+      padding: 2rem 3rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+      max-width: 400px;
+      width: 90%;
+    }
+    h1 {
+      color: #2c3e50;
+      margin-bottom: 1rem;
+    }
+    p {
+      font-size: 1.5rem;
+      color: #34495e;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="ramContainer">
+    <h1>RAM Size Checker</h1>
+    <p id="ramSize">Loading...</p>
+  </div>
+
+  <script type="module">
+    // RAM sizes in MB
+    const ramSizes = [1024, 2048, 512, 2048, 512, 4096, 1536];
+
+    // Function to get random RAM size from the list
+    function getRandomRamSize() {
+      const index = Math.floor(Math.random() * ramSizes.length);
+      return ramSizes[index];
+    }
+
+    // Check current URL path
+    const currentPath = new URL(window.location.href).pathname;
+
+    const ramSizeElement = document.getElementById('ramSize');
+
+    if (currentPath === '/get-ram') {
+      const ram = getRandomRamSize();
+      ramSizeElement.textContent = `Detected RAM Size: ${ram} MB`;
+    } else {
+      ramSizeElement.textContent = 'Navigate to "/get-ram" path to check RAM size.';
+    }
+  </script>
+</body>
+</html>
